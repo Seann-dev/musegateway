@@ -34,7 +34,7 @@ In short, muse2gate is a bridge that makes Muse reachable from outside the Muse 
 
 ## What it looks like
 
-The console uses the Arsip palette, maroon and warm paper, with a dark mode too. These are mock-mode screenshots, not a real account.
+The console uses the Arsip palette, maroon and warm paper, with a dark mode too. These are mock-mode screenshots, not a real account. On desktop, the automatic approval settings with trusted rules per site, action, and chat. On the phone, the console home screen.
 
 <p align="center">
 <img src="assets/readme/konsol-desktop.png" alt="muse2gate console on desktop" width="640" />

@@ -34,7 +34,7 @@ Intinya muse2gate itu jembatan biar Muse bisa diakses dari luar aplikasi Muse. Y
 
 ## Tampilannya kayak apa?
 
-Konsolnya palet Arsip, marun dan kertas, ada mode gelapnya juga. Ini tampilan mode mock ya, bukan akun asli.
+Konsolnya palet Arsip, marun dan kertas, ada mode gelapnya juga. Ini tampilan mode mock ya, bukan akun asli. Di desktop, bagian Pengaturan persetujuan otomatis dengan aturan tepercaya per situs, aksi, dan chat. Di HP, beranda konsolnya.
 
 <p align="center">
 <img src="assets/readme/konsol-desktop.png" alt="Konsol muse2gate di desktop" width="640" />
