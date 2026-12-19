@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id-ID">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="muse2gate — gerbang operasi untuk Muse" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme, language;
+        try {
+          theme = localStorage.getItem("muse2gate_theme") ?? localStorage.getItem("muse_connect_theme");
+          language = localStorage.getItem("muse2gate_language");
+        } catch { /* Use system defaults when storage is unavailable. */ }
+        const dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        root.classList.toggle("dark", dark);
+        root.style.colorScheme = dark ? "dark" : "light";
+        root.lang = language === "en" ? "en-US" : "id-ID";
+        document.title = language === "en" ? "muse2gate console" : "Konsol muse2gate";
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/muse2gate.svg" />
+    <title>Konsol muse2gate</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
