@@ -1,14 +1,19 @@
 <p align="center"><img src="web/public/muse2gate-logo.png" alt="muse2gate logo" width="120" /></p>
 
-# muse2gate
+<h1 align="center">muse2gate</h1>
 
-[Indonesian](README.md) | [English](README.en.md)
+<p align="center">A self-hosted gateway connecting Muse to WhatsApp, Telegram, the web, and OpenAI- &amp; Anthropic-compatible APIs.</p>
 
-A self-hosted gateway connecting Muse accounts to chat platforms, OpenAI- and Anthropic-compatible APIs, a bilingual web console, and IDEs through ACP v1.
+<p align="center">
+<a href="README.md">Bahasa Indonesia</a> | <a href="README.en.md">English</a>
+</p>
 
-![MIT](https://img.shields.io/badge/License-MIT-6E1F2A.svg?style=flat-square)
-![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-6E1F2A.svg?style=flat-square)
-![Docker Compose](https://img.shields.io/badge/Docker-Compose-687A3A.svg?style=flat-square)
+<p align="center">
+<img alt="Version 0.12.0" src="https://img.shields.io/badge/Version-0.12.0-6E1F2A.svg?style=flat-square" />
+<img alt="MIT License" src="https://img.shields.io/badge/License-MIT-687A3A.svg?style=flat-square" />
+<img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-6E1F2A.svg?style=flat-square" />
+<img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-B98A2F.svg?style=flat-square" />
+</p>
 
 > [!WARNING]
 > muse2gate is not an official Meta or Muse product and is not affiliated with Meta. This project accesses user account sessions through unofficial channels, may stop working if the protocol changes, and the use of accounts is entirely the responsibility of the account owner. Use it only for your own accounts and for personal use.
@@ -17,9 +22,16 @@ A self-hosted gateway connecting Muse accounts to chat platforms, OpenAI- and An
 
 muse2gate runs a local service that connects a logged-in Muse account to several other interfaces:
 
-```text
-Muse account -> muse2gate -> chat platforms / compatible APIs / ACP IDEs
-```
+<p align="center"><img src="assets/readme/flow.en.svg" alt="muse2gate flow: Muse account to muse2gate, then to WhatsApp, Telegram, web, API, and ACP" width="860" /></p>
+
+## What it looks like
+
+The console uses the Arsip palette, maroon and warm paper, with a dark mode too. These are mock-mode screenshots, not a real account.
+
+<p align="center">
+<img src="assets/readme/konsol-desktop.png" alt="muse2gate console on desktop" width="640" />
+<img src="assets/readme/konsol-hp.png" alt="muse2gate console on a phone" width="220" />
+</p>
 
 The web console is used to log in to your Muse account, configure account allocations, view activity and approvals, manage channels, access API, configure proxies, and update services. The default language for the console and the system is Indonesian. You can select English using the `ID | EN` button on the top bar and the login screen.
 
@@ -51,7 +63,7 @@ You'll also need your own Muse account. A domain and HTTPS are required if the c
 
 ## Get started quickly with Docker
 
-This repository starts out private. Clone it with a GitHub account that has access:
+Clone the repository:
 
 ```bash
 git clone https://github.com/h4rcakedv/muse2gate.git
@@ -79,7 +91,7 @@ On Linux, a local installation script is also available after the repo is cloned
 bash install.sh --dir /opt/muse2gate --port 8080 --yes
 ```
 
-Do not run an install script from a URL you have not inspected. Since the repository is initially private, cloning it and then running the script locally is safer and more auditable.
+Do not run an install script from a URL you have not inspected. Cloning it first and then running the local script is safer and easier to audit.
 
 ## Running from source
 

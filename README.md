@@ -1,14 +1,19 @@
 <p align="center"><img src="web/public/muse2gate-logo.png" alt="Logo muse2gate" width="120" /></p>
 
-# muse2gate
+<h1 align="center">muse2gate</h1>
 
-[Bahasa Indonesia](README.md) | [English](README.en.md)
+<p align="center">Gateway self-hosted buat nyambungin Muse ke WhatsApp, Telegram, web, dan API kompatibel OpenAI &amp; Anthropic.</p>
 
-Halo, ini muse2gate. Singkatnya, ini gateway yang kamu jalankan sendiri buat nyambungin akun Muse kamu ke platform chat, API yang kompatibel sama OpenAI dan Anthropic, konsol web dua bahasa, dan IDE lewat ACP v1.
+<p align="center">
+<a href="README.md">Bahasa Indonesia</a> | <a href="README.en.md">English</a>
+</p>
 
-![MIT](https://img.shields.io/badge/License-MIT-6E1F2A.svg?style=flat-square)
-![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-6E1F2A.svg?style=flat-square)
-![Docker Compose](https://img.shields.io/badge/Docker-Compose-687A3A.svg?style=flat-square)
+<p align="center">
+<img alt="Versi 0.12.0" src="https://img.shields.io/badge/Versi-0.12.0-6E1F2A.svg?style=flat-square" />
+<img alt="Lisensi MIT" src="https://img.shields.io/badge/License-MIT-687A3A.svg?style=flat-square" />
+<img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-6E1F2A.svg?style=flat-square" />
+<img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-B98A2F.svg?style=flat-square" />
+</p>
 
 > [!WARNING]
 > muse2gate ini bukan produk resmi Meta atau Muse, dan nggak ada afiliasinya sama Meta. Jalurnya nggak resmi, jadi sewaktu-waktu bisa berhenti jalan kalau protokolnya berubah. Pakai akun kamu sendiri aja ya, buat pemakaian pribadi, dan risikonya kamu tanggung sendiri.
@@ -17,9 +22,16 @@ Halo, ini muse2gate. Singkatnya, ini gateway yang kamu jalankan sendiri buat nya
 
 muse2gate jalan sebagai satu layanan lokal yang ngubungin akun Muse yang sudah login ke beberapa tempat lain:
 
-```text
-Akun Muse -> muse2gate -> platform chat / API kompatibel / IDE ACP
-```
+<p align="center"><img src="assets/readme/alur.svg" alt="Alur muse2gate: akun Muse ke muse2gate, lalu ke WhatsApp, Telegram, web, API, dan ACP" width="860" /></p>
+
+## Tampilannya kayak apa?
+
+Konsolnya palet Arsip, marun dan kertas, ada mode gelapnya juga. Ini tampilan mode mock ya, bukan akun asli.
+
+<p align="center">
+<img src="assets/readme/konsol-desktop.png" alt="Konsol muse2gate di desktop" width="640" />
+<img src="assets/readme/konsol-hp.png" alt="Konsol muse2gate di HP" width="220" />
+</p>
 
 Konsol web-nya buat login akun Muse, ngatur alokasi akun, lihat aktivitas dan persetujuan, ngelola kanal, akses API, ngatur proksi, sampai update layanan. Bahasa bawaan konsol dan sistemnya Bahasa Indonesia. Kalau mau Inggris, tinggal pencet tombol `ID | EN` di bilah atas atau di layar masuk.
 
@@ -51,7 +63,7 @@ Kamu juga butuh akun Muse kamu sendiri. Kalau konsol atau webhook mau dibuka ke 
 
 ## Mulai cepat pakai Docker
 
-Repo ini awalnya private, jadi clone pakai akun GitHub yang punya akses:
+Clone repo-nya:
 
 ```bash
 git clone https://github.com/h4rcakedv/muse2gate.git
@@ -79,7 +91,7 @@ Di Linux ada juga skrip instalasi lokal setelah repo di-clone:
 bash install.sh --dir /opt/muse2gate --port 8080 --yes
 ```
 
-Jangan jalanin skrip instalasi dari URL yang belum kamu periksa ya. Karena repo ini awalnya private, clone dulu baru jalanin skrip lokal itu lebih aman dan gampang diaudit.
+Jangan jalanin skrip instalasi dari URL yang belum kamu periksa ya. Clone dulu baru jalanin skrip lokal itu lebih aman dan gampang diaudit.
 
 ## Jalanin dari source
 
