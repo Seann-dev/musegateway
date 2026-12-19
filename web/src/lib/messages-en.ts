@@ -1515,6 +1515,7 @@ export const enMessages: Record<string, string> = {
   "switchOff": "Off",
   "enabledVerb": "enabled",
   "disabledVerb": "disabled",
+  "logoAlt": "muse2gate logo",
   "brandTagline": "Operations gateway for Muse",
   "loginTitle": "Sign in to muse2gate",
   "loginSubtitle": "Use the admin token to open the operations console.",

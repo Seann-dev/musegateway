@@ -12,7 +12,7 @@ import { LanguageSwitcher } from "./language-switcher";
 export type Notify = (toast: ToastInput) => void;
 
 export function Mark({ className }: { className?: string }) {
-  return <img className={cn("brand-mark", className)} src="/muse2gate.svg" width="36" height="36" alt="" />;
+  return <img className={cn("brand-mark", className)} src="/muse2gate-logo.png" width="36" height="36" alt={m2t("logoAlt")} />;
 }
 
 /** Text logo: muse + olive 2 + gate. */

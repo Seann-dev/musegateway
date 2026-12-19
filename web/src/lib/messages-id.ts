@@ -1515,6 +1515,7 @@ export const idMessages: Record<string, string> = {
   "switchOff": "Nonaktif",
   "enabledVerb": "diaktifkan",
   "disabledVerb": "dinonaktifkan",
+  "logoAlt": "Logo muse2gate",
   "brandTagline": "Gerbang operasi untuk Muse",
   "loginTitle": "Masuk ke muse2gate",
   "loginSubtitle": "Gunakan token admin untuk membuka konsol operasi.",

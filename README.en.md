@@ -1,3 +1,5 @@
+<p align="center"><img src="web/public/muse2gate-logo.png" alt="muse2gate logo" width="120" /></p>
+
 # muse2gate
 
 [Indonesian](README.md) | [English](README.en.md)
@@ -186,12 +188,6 @@ uv run --locked ruff check src tests
 
 Translations must maintain the parity of Indonesian and English keys and placeholders. Do not translate model IDs, protocol command names, platform permission names, or technical identifiers. Legacy command aliases may be retained solely for backward compatibility.
 
-## Credits and Project Origins
+---
 
-muse2gate is a fork and adaptation of [znc15/MuseConnect](https://github.com/znc15/MuseConnect). Thanks to znc15 and the upstream contributors, [nikships/muse-cli](https://github.com/nikships/muse-cli), [ana52070/museai-acp](https://github.com/ana52070/museai-acp), as well as the third-party libraries listed in [`web/THIRD_PARTY.md`](web/THIRD_PARTY.md).
-
-The visual identity, language, console layout, and muse2gate documentation were developed separately from the upstream project. The original project credits and license notices have been retained.
-
-## License
-
-[MIT License](LICENSE). The upstream znc15 copyright notice is retained in `LICENSE` as required by the license.
+<sub>Based on [MuseConnect](https://github.com/znc15/MuseConnect) by znc15 and contributors; see [LICENSE](LICENSE) and [`web/THIRD_PARTY.md`](web/THIRD_PARTY.md).</sub>
