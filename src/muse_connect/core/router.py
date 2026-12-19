@@ -2438,7 +2438,8 @@ class MessageRouter:
                 self.approval_monitor.resolved(approval.approval_id)
             return
         # Checkout/purchase cards always wait for the owner, even in YOLO.
-        if not is_purchase(approval):
+        purchase = is_purchase(approval)
+        if not purchase:
             if self.settings.muse_yolo_mode:
                 await self._auto_approve(approval, "yolo")
                 return
@@ -2494,7 +2495,10 @@ class MessageRouter:
             title=t('m0152'),
             detail=approval.title,
             session_id=approval.session_id,
-            metadata={"approval_id": approval.approval_id},
+            metadata={
+                "approval_id": approval.approval_id,
+                "held_reason": "purchase" if purchase else "untrusted",
+            },
         )
 
     async def handle_auth_error(self, error_detail: str) -> None:

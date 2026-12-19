@@ -88,6 +88,19 @@ def test_github_push_card_is_not_a_purchase_and_matches_action_rule():
     assert trusted_reason(card, actions="email") is None
 
 
+def test_github_push_card_purpose_mentioning_checkout_is_not_a_purchase():
+    """19 Dec 2026 13:43 card: purpose summary said "deteksi checkout ...",
+    which held a trusted GitHub push as if it were a purchase."""
+    card = _github_push_card()
+    card.raw["display"]["purpose_summary"] = (
+        "Waguri ingin menambahkan catatan bahwa deteksi checkout persetujuan "
+        "otomatis hanya membaca field kartu, lalu push ke GitHub"
+    )
+    card.raw["display"]["short_explanation"] = card.raw["display"]["purpose_summary"]
+    assert not is_purchase(card)
+    assert trusted_reason(card, sites="github.com,threads.com", actions="github") == "action"
+
+
 def test_checkout_card_with_total_row_still_waits():
     card = ApprovalRequest(
         approval_id="ap-shop",

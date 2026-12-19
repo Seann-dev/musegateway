@@ -24,6 +24,16 @@ _PURCHASE_TEXT = re.compile(
     r"complete (?:the )?purchase|pay now|buy now|bayar sekarang|beli sekarang)\b",
     re.I,
 )
+# Purpose explanations describe *why* in free text: "fix checkout detection"
+# is not a checkout. Only strong spend phrases count there; bare words like
+# checkout/payment in an explanation must not hold a trusted card.
+_PURCHASE_STRONG = re.compile(
+    r"\b(place (?:an )?order|complete (?:the )?(?:purchase|order|checkout)|"
+    r"pay now|buy now|bayar sekarang|beli sekarang|confirm (?:the )?payment|"
+    r"konfirmasi pembayaran)\b",
+    re.I,
+)
+_EXPLANATION_KEYS = {"short_explanation", "purpose_summary", "scope_summary"}
 _HOST = re.compile(r"(?:https?://)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?::\d+)?(?:[/?#\s]|$)", re.I)
 
 
@@ -122,12 +132,14 @@ def is_purchase(approval: ApprovalRequest) -> bool:
     for key, value in _walk_card(approval.raw):
         if _PURCHASE_KEY.search(key) and value not in (None, "", False, 0, [], {}):
             return True
-        if (
-            isinstance(value, str)
-            and key.casefold() in _SUMMARY_KEYS
-            and _PURCHASE_TEXT.search(value)
-        ):
-            return True
+        if isinstance(value, str) and key.casefold() in _SUMMARY_KEYS:
+            pattern = (
+                _PURCHASE_STRONG
+                if key.casefold() in _EXPLANATION_KEYS
+                else _PURCHASE_TEXT
+            )
+            if pattern.search(value):
+                return True
     for label, value in _detail_rows(approval.raw):
         if _PURCHASE_TEXT.search(label):
             return True
