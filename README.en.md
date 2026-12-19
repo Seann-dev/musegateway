@@ -61,6 +61,14 @@ muse2gate is not an official Muse API, is not a multi-tenant public service, and
 
 The availability of each channel remains subject to credentials, platform permissions, and the status of the respective upstream services.
 
+### Automatic approval
+
+Approval cards from Muse normally need a manual click, which can stall long-running or scheduled tasks. In muse2gate, those cards can be approved straight from the server based on trusted rules you define yourself, with no muse.ai tab open.
+
+Rules are set in the console under Settings > Muse, or through the `MUSE_AUTO_APPROVE_TRUSTED_SITES`, `MUSE_AUTO_APPROVE_TRUSTED_ACTIONS`, and `MUSE_AUTO_APPROVE_TRUSTED_CHATS` variables. Rules can be scoped per site, per action, or per chat. They are empty by default, so the feature stays off until you fill them in. Cards that match a rule are approved automatically and recorded in activity, while cards that do not match keep waiting for manual approval as usual.
+
+One exception always applies: checkout and purchase cards are never auto-approved, including in YOLO mode. YOLO mode itself approves every other card, so only use it if you understand the risk.
+
 ## Requirements
 
 Choose one of the following methods:

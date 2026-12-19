@@ -61,6 +61,14 @@ Yang perlu diingat, ini bukan API resmi Muse, bukan layanan publik buat banyak o
 
 Tiap kanal tetap tergantung kredensial, izin platform, dan kondisi layanan upstream-nya masing-masing ya.
 
+### Persetujuan otomatis
+
+Kartu persetujuan dari Muse biasanya harus diklik manual, dan itu bisa menghambat tugas yang berjalan lama atau terjadwal. Di muse2gate, kartu tersebut bisa disetujui langsung dari server berdasarkan aturan tepercaya yang kamu tentukan sendiri, tanpa perlu membuka tab muse.ai.
+
+Aturannya diisi di konsol pada Pengaturan > Muse, atau lewat variabel `MUSE_AUTO_APPROVE_TRUSTED_SITES`, `MUSE_AUTO_APPROVE_TRUSTED_ACTIONS`, dan `MUSE_AUTO_APPROVE_TRUSTED_CHATS`. Aturan bisa dibatasi per situs, per aksi, atau per chat. Secara bawaan aturannya kosong, jadi fitur ini mati sampai kamu mengisinya. Kartu yang cocok dengan aturan akan disetujui otomatis dan tercatat di aktivitas, sedangkan kartu yang tidak cocok tetap menunggu persetujuan manual seperti biasa.
+
+Satu pengecualian yang selalu berlaku: kartu checkout dan pembelian tidak pernah disetujui otomatis, termasuk saat mode YOLO aktif. Mode YOLO sendiri menyetujui semua kartu lain, jadi gunakan hanya kalau kamu memang paham risikonya.
+
 ## Butuh apa aja?
 
 Pilih salah satu cara jalaninnya:
