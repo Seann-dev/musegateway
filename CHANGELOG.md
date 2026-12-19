@@ -2,12 +2,18 @@
 
 ## [0.12.0] - 2026-12-19 - muse2gate
 
+### Ditambahkan
+- Persetujuan otomatis aturan tepercaya: kartu persetujuan Muse bisa disetujui dari server berdasarkan situs, aksi, atau chat yang diisi pemilik di konsol Pengaturan. Bawaan kosong jadi mati, dan checkout serta pembelian tidak pernah disetujui otomatis.
+
 ### Diubah
 - Fork MuseConnect diberi nama muse2gate dengan identitas visual Arsip dan susunan konsol baru.
 - Bahasa default sistem dan konsol menjadi Bahasa Indonesia, dengan pilihan Bahasa Inggris melalui tombol `ID | EN`.
 - README utama berbahasa Indonesia dan versi Inggris tersedia di `README.en.md`.
 - Repo pembaruan dan image default diarahkan ke `h4rcakedv/muse2gate`, dengan kompatibilitas nama arsip web lama.
 - Logo huruf M gradasi marun, kuningan, dan olive dipakai di konsol, favicon, dan README.
+
+### Added
+- Trusted-rule automatic approval: Muse approval cards can be approved from the server based on the sites, actions, or chats the owner lists in console Settings. It is empty and off by default, and checkout and purchases are never approved automatically.
 
 ### Changed
 - The MuseConnect fork is renamed muse2gate with the Arsip visual identity and a new console layout.
