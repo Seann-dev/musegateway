@@ -45,6 +45,67 @@ def test_purchase_detection_from_fields_and_text():
     assert not is_purchase(_approval())
 
 
+def _github_push_card() -> ApprovalRequest:
+    """The real connector card shape: action in a detail row, file body as
+    preview content mentioning checkout/pembelian (19 Dec 2026 incident)."""
+    return ApprovalRequest(
+        approval_id="connector-attempt-x",
+        title="Allow Muse to perform this action on your GitHub account?",
+        description=(
+            "Action: Push files to GitHub\n"
+            "Files · 1 · Content: checkout dan pembelian tidak pernah otomatis"
+        ),
+        category="action",
+        raw={
+            "display": {
+                "request_preview_document": {
+                    "blocks": [
+                        {
+                            "rows": [
+                                {"label": "Action", "value": "Push files to GitHub"},
+                                {"label": "Account", "value": "kyiov"},
+                                {"label": "Branch or ref", "value": "main"},
+                                {"label": "Repository", "value": "muse2gate"},
+                                {
+                                    "label": "Files · 1 · Content",
+                                    "value": "checkout serta pembelian tidak pernah otomatis, threads.com",
+                                },
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+    )
+
+
+def test_github_push_card_is_not_a_purchase_and_matches_action_rule():
+    card = _github_push_card()
+    assert not is_purchase(card)
+    assert trusted_reason(card, sites="github.com,threads.com", actions="github") == "action"
+    # A hostname inside file content must not match a trusted-site rule.
+    assert trusted_reason(card, sites="threads.com") is None
+    assert trusted_reason(card, actions="email") is None
+
+
+def test_checkout_card_with_total_row_still_waits():
+    card = ApprovalRequest(
+        approval_id="ap-shop",
+        title="Allow Muse to perform this action on your Shopify account?",
+        description="Action: Complete order\nTotal: Rp50.000",
+        category="action",
+        raw={
+            "display": {
+                "detail_rows": [
+                    {"label": "Action", "value": "Complete order"},
+                    {"label": "Total", "value": "Rp50.000"},
+                ]
+            }
+        },
+    )
+    assert is_purchase(card)
+
+
 async def _router(tmp_path: Path, **overrides):
     settings = _settings(tmp_path, **overrides)
     store = StateStore(tmp_path / "state.db")

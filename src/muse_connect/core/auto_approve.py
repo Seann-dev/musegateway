@@ -41,22 +41,112 @@ def _walk(value: Any, key: str = ""):
             yield from _walk(child, key)
 
 
+# Display preview subtrees carry the *content* being acted on (file bodies,
+# message drafts, ...). Words like "checkout" inside a file being pushed to
+# GitHub must not turn that card into a purchase, and a hostname mentioned in
+# file content must not match a trusted-site rule. Only the card's own
+# structured fields and summaries describe the action itself.
+_PREVIEW_KEYS = {"request_preview_document", "detail_rows"}
+
+
+def _walk_card(value: Any, key: str = ""):
+    """Walk raw card data, skipping display-preview content subtrees."""
+    yield key, value
+    if isinstance(value, dict):
+        for child_key, child in value.items():
+            if str(child_key).casefold() in _PREVIEW_KEYS:
+                continue
+            yield from _walk_card(child, str(child_key))
+    elif isinstance(value, list):
+        for child in value:
+            yield from _walk_card(child, key)
+
+
+def _detail_rows(raw: dict[str, Any]) -> list[tuple[str, str]]:
+    display = raw.get("display") if isinstance(raw.get("display"), dict) else {}
+    rows: list[tuple[str, str]] = []
+
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            label, val = value.get("label"), value.get("value")
+            if isinstance(label, str) and isinstance(val, str):
+                rows.append((label, val))
+            for child in value.values():
+                collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+
+    collect(display.get("request_preview_document"))
+    collect(display.get("detail_rows"))
+    return rows
+
+
+# Raw string fields that describe the action itself (not its content).
+_SUMMARY_KEYS = {
+    "title",
+    "summary_title",
+    "category",
+    "kind",
+    "permission_type",
+    "permission",
+    "action",
+    "action_description",
+    "action_label",
+    "connector",
+    "tool",
+    "display_name",
+    "short_explanation",
+    "purpose_summary",
+    "scope_summary",
+    "host",
+    "hostname",
+    "site",
+    "domain",
+    "origin",
+    "url",
+    "path",
+}
+_TOTAL_LABEL = re.compile(r"\b(total|amount|harga|bayar|payment|checkout)\b", re.I)
+_MONEY_VALUE = re.compile(r"(?:rp|idr|usd|\$|€|£)\s?[\d.,]+|[\d.,]+\s?(?:rp|idr|usd)", re.I)
+
+
 def is_purchase(approval: ApprovalRequest) -> bool:
-    """True when the card spends money; such cards always wait for the owner."""
-    for key, value in _walk(approval.raw):
+    """True when the card spends money; such cards always wait for the owner.
+
+    Only structured purchase fields, the card title/category, its own
+    summaries, and total/amount detail rows count. Preview content (for
+    example the body of a file being pushed) is never scanned: a changelog
+    mentioning "checkout" is not a checkout.
+    """
+    for key, value in _walk_card(approval.raw):
         if _PURCHASE_KEY.search(key) and value not in (None, "", False, 0, [], {}):
             return True
-        if isinstance(value, str) and _PURCHASE_TEXT.search(value):
+        if (
+            isinstance(value, str)
+            and key.casefold() in _SUMMARY_KEYS
+            and _PURCHASE_TEXT.search(value)
+        ):
             return True
-    text = f"{approval.category}\n{approval.title}\n{approval.description}"
+    for label, value in _detail_rows(approval.raw):
+        if _PURCHASE_TEXT.search(label):
+            return True
+        if _TOTAL_LABEL.search(label) and _MONEY_VALUE.search(value):
+            return True
+    text = f"{approval.category}\n{approval.title}"
+    if not _detail_rows(approval.raw):
+        # Without preview details the description is the card's own summary.
+        text += f"\n{approval.description}"
     return bool(_PURCHASE_TEXT.search(text))
 
 
 def _hosts(approval: ApprovalRequest) -> set[str]:
     hosts: set[str] = set()
-    texts = [approval.title, approval.description]
-    for key, value in _walk(approval.raw):
-        if isinstance(value, str):
+    texts = [approval.title]
+    if not _detail_rows(approval.raw):
+        texts.append(approval.description)
+    for key, value in _walk_card(approval.raw):
+        if isinstance(value, str) and key.casefold() in _SUMMARY_KEYS:
             texts.append(value)
             if key.casefold() in {"host", "hostname", "site", "domain", "origin", "url"}:
                 host = urlsplit(value if "://" in value else f"//{value}").hostname
@@ -74,16 +164,24 @@ def _site_matches(rule: str, hosts: set[str]) -> bool:
 
 def _action_text(approval: ApprovalRequest) -> str:
     parts = [approval.category, approval.title]
-    for key, value in _walk(approval.raw):
+    for key, value in _walk_card(approval.raw):
         if isinstance(value, str) and key.casefold() in {
             "category",
             "kind",
             "permission_type",
             "permission",
             "action",
+            "action_description",
+            "action_label",
             "connector",
             "tool",
+            "display_name",
         }:
+            parts.append(value)
+    # Connector cards name the action in a detail row, e.g.
+    # "Action: Push files to GitHub" (other rows carry content, not actions).
+    for label, value in _detail_rows(approval.raw):
+        if label.strip().casefold() in {"action", "aksi", "tindakan"}:
             parts.append(value)
     return "\n".join(parts).casefold()
 
