@@ -4,54 +4,54 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md)
 
-Gateway self-hosted untuk menyambungkan akun Muse ke platform chat, API yang kompatibel dengan OpenAI dan Anthropic, konsol web dwibahasa, dan IDE melalui ACP v1.
+Halo, ini muse2gate. Singkatnya, ini gateway yang kamu jalankan sendiri buat nyambungin akun Muse kamu ke platform chat, API yang kompatibel sama OpenAI dan Anthropic, konsol web dua bahasa, dan IDE lewat ACP v1.
 
 ![MIT](https://img.shields.io/badge/License-MIT-6E1F2A.svg?style=flat-square)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-6E1F2A.svg?style=flat-square)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-687A3A.svg?style=flat-square)
 
 > [!WARNING]
-> muse2gate bukan produk resmi Meta atau Muse dan tidak berafiliasi dengan Meta. Proyek ini memakai sesi akun pengguna melalui jalur tidak resmi, dapat berhenti bekerja saat protokol berubah, dan penggunaan akun sepenuhnya menjadi tanggung jawab pemilik akun. Gunakan hanya untuk akun milik sendiri dan penyebaran pribadi.
+> muse2gate ini bukan produk resmi Meta atau Muse, dan nggak ada afiliasinya sama Meta. Jalurnya nggak resmi, jadi sewaktu-waktu bisa berhenti jalan kalau protokolnya berubah. Pakai akun kamu sendiri aja ya, buat pemakaian pribadi, dan risikonya kamu tanggung sendiri.
 
-## Apa itu muse2gate
+## Jadi ini sebenarnya apa?
 
-muse2gate menjalankan satu layanan lokal yang menghubungkan akun Muse yang sudah masuk dengan beberapa permukaan lain:
+muse2gate jalan sebagai satu layanan lokal yang ngubungin akun Muse yang sudah login ke beberapa tempat lain:
 
 ```text
 Akun Muse -> muse2gate -> platform chat / API kompatibel / IDE ACP
 ```
 
-Konsol web dipakai untuk masuk ke akun Muse, mengatur alokasi akun, melihat aktivitas dan persetujuan, mengelola kanal, mengakses API, mengatur proksi, serta memperbarui layanan. Bahasa bawaan konsol dan sistem adalah Bahasa Indonesia. Bahasa Inggris dapat dipilih dengan tombol `ID | EN` di bilah atas dan layar masuk.
+Konsol web-nya buat login akun Muse, ngatur alokasi akun, lihat aktivitas dan persetujuan, ngelola kanal, akses API, ngatur proksi, sampai update layanan. Bahasa bawaan konsol dan sistemnya Bahasa Indonesia. Kalau mau Inggris, tinggal pencet tombol `ID | EN` di bilah atas atau di layar masuk.
 
-muse2gate bukan API resmi Muse, bukan layanan publik multi-tenant, dan bukan pengganti pengamanan akun. Token admin, cookie sesi, database, dan cadangan sesi harus diperlakukan sebagai kredensial login.
+Yang perlu diingat, ini bukan API resmi Muse, bukan layanan publik buat banyak orang, dan bukan pengganti keamanan akun. Token admin, cookie sesi, database, dan backup sesi itu anggap aja kayak kredensial login. Jaga baik-baik.
 
-## Fitur
+## Fiturnya apa aja?
 
-- Banyak akun Muse dengan alokasi berdasarkan kanal atau kunci API.
-- Konsol web Bahasa Indonesia dan Inggris, tema terang, gelap, dan mengikuti sistem.
-- Percakapan web dan grup multi-Muse dengan penyebutan `@`, relay berurutan, mode paralel, banyak putaran, dan ringkasan moderator.
+- Bisa banyak akun Muse, alokasinya bisa diatur per kanal atau per kunci API.
+- Konsol web Bahasa Indonesia dan Inggris, tema terang, gelap, atau ngikutin sistem.
+- Chat web dan grup multi-Muse pakai mention `@`, relay berurutan, mode paralel, banyak putaran, plus ringkasan moderator.
 - 11 platform chat: QQ OneBot v11, QQ Bot resmi, Telegram, Feishu/Lark, DingTalk, Discord, WeCom, Slack, Matrix, WhatsApp, dan LINE.
-- API kompatibel OpenAI Chat Completions dan Responses, API kompatibel Anthropic Messages, sesi logis, unggahan berkas teks, dan alat yang dieksekusi klien.
-- Jembatan ACP v1 untuk IDE yang mendukungnya, termasuk koneksi lokal dan Docker jarak jauh.
-- Media, transkripsi suara, dan text-to-speech dengan beberapa penyedia.
-- Persetujuan, aktivitas, push proaktif, pencarian informasi, dan ekspor log yang disamarkan.
-- Proksi keluar per layanan dan mode `PROXY_ONLY` untuk memblokir permintaan eksternal tanpa proksi yang valid.
-- Pembaruan online dari konsol bila overlay updater diaktifkan, dengan cadangan sebelum penggantian.
+- API kompatibel OpenAI Chat Completions dan Responses, API kompatibel Anthropic Messages, sesi logis, upload file teks, dan alat yang dijalankan klien.
+- Jembatan ACP v1 buat IDE yang mendukung, termasuk koneksi lokal dan Docker jarak jauh.
+- Media, transkripsi suara, dan text-to-speech dari beberapa penyedia.
+- Persetujuan, aktivitas, push proaktif, pencarian info, dan ekspor log yang sudah disamarkan.
+- Proksi keluar per layanan, plus mode `PROXY_ONLY` buat ngeblokir permintaan keluar yang nggak lewat proksi valid.
+- Update online dari konsol kalau overlay updater kamu aktifkan, lengkap sama backup sebelum ganti versi.
 
-Ketersediaan tiap kanal tetap bergantung pada kredensial, izin platform, dan keadaan layanan upstream masing-masing.
+Tiap kanal tetap tergantung kredensial, izin platform, dan kondisi layanan upstream-nya masing-masing ya.
 
-## Persyaratan
+## Butuh apa aja?
 
-Pilih salah satu cara menjalankan:
+Pilih salah satu cara jalaninnya:
 
 - Docker dan Docker Compose v2, atau
-- Python 3.11+, Node.js 22+, `uv`, dan Chrome atau Edge untuk login browser lokal.
+- Python 3.11+, Node.js 22+, `uv`, dan Chrome atau Edge buat login browser lokal.
 
-Kamu juga memerlukan akun Muse milik sendiri. Domain dan HTTPS diperlukan bila konsol atau webhook dibuka ke internet.
+Kamu juga butuh akun Muse kamu sendiri. Kalau konsol atau webhook mau dibuka ke internet, siapin domain dan HTTPS.
 
-## Mulai cepat dengan Docker
+## Mulai cepat pakai Docker
 
-Repo ini pada awalnya bersifat private. Clone dengan akun GitHub yang mempunyai akses:
+Repo ini awalnya private, jadi clone pakai akun GitHub yang punya akses:
 
 ```bash
 git clone https://github.com/h4rcakedv/muse2gate.git
@@ -59,64 +59,64 @@ cd muse2gate
 cp .env.example .env
 ```
 
-Ubah `ADMIN_TOKEN` di `.env` menjadi token acak yang kuat. Nilai bawaan bahasa sudah Indonesia:
+Ganti `ADMIN_TOKEN` di `.env` pakai token acak yang kuat. Bahasa bawaannya sudah Indonesia kok:
 
 ```dotenv
 MUSE2GATE_LANGUAGE=id
 ```
 
-Bangun dan jalankan dari source lokal:
+Build dan jalanin dari source lokal:
 
 ```bash
 docker compose up -d --build
 ```
 
-Buka `http://127.0.0.1:8080/cookie`, masuk dengan token admin, lalu hubungkan akun Muse. Untuk transkode suara/video FFmpeg, atur `INSTALL_FFMPEG=true` sebelum build atau gunakan tag image `-ffmpeg` bila image muse2gate sudah diterbitkan.
+Terus buka `http://127.0.0.1:8080/cookie`, masuk pakai token admin, lalu sambungin akun Muse kamu. Buat transkode suara/video pakai FFmpeg, atur `INSTALL_FFMPEG=true` sebelum build, atau pakai tag image `-ffmpeg` kalau image muse2gate sudah diterbitkan.
 
-Di Linux, skrip instalasi lokal juga tersedia setelah repo di-clone:
+Di Linux ada juga skrip instalasi lokal setelah repo di-clone:
 
 ```bash
 bash install.sh --dir /opt/muse2gate --port 8080 --yes
 ```
 
-Jangan menjalankan skrip instalasi dari URL yang tidak kamu periksa. Karena repo awalnya private, cara clone lalu menjalankan skrip lokal lebih aman dan dapat diaudit.
+Jangan jalanin skrip instalasi dari URL yang belum kamu periksa ya. Karena repo ini awalnya private, clone dulu baru jalanin skrip lokal itu lebih aman dan gampang diaudit.
 
-## Menjalankan dari source
+## Jalanin dari source
 
 ```bash
 (cd web && npm ci && npm run build)
 uv run --locked muse2gate run --host 127.0.0.1
 ```
 
-Perintah lama `muse-connect` tetap tersedia sebagai alias kompatibilitas. Untuk pengembangan tanpa akun Muse asli:
+Perintah lama `muse-connect` masih ada sebagai alias, biar yang lama tetap jalan. Buat ngoprek tanpa akun Muse asli, pakai mode mock:
 
 ```bash
 (cd web && npm ci && npm run build)
 uv run --locked muse2gate run --mock --host 127.0.0.1 --port 8080
 ```
 
-Di Windows, `start-browser.cmd` membangun konsol lalu menjalankan layanan lokal.
+Di Windows, `start-browser.cmd` bakal build konsolnya lalu jalanin layanan lokal.
 
 ## Konfigurasi
 
-Semua variabel contoh ada di [`.env.example`](.env.example). Yang paling penting:
+Semua contoh variabelnya ada di [`.env.example`](.env.example). Yang paling penting:
 
-| Variabel | Fungsi |
+| Variabel | Buat apa |
 | --- | --- |
-| `ADMIN_TOKEN` | Token masuk konsol dan API manajemen. Wajib kuat bila layanan dapat diakses dari jaringan lain. |
-| `MUSE2GATE_LANGUAGE` | Bahasa sistem default, `id` atau `en`. |
-| `API_KEYS` | Kunci klien untuk API `/v1`, dipisahkan koma, spasi, atau baris baru. |
-| `MUSE_CONNECT_HOST` / `MUSE_CONNECT_PORT` | Alamat dan port dengar backend. Nama lama dipertahankan untuk kompatibilitas. |
-| `MUSE_CONNECT_DATA_DIR` | Direktori data, database, dan sesi. Default `./data`. |
+| `ADMIN_TOKEN` | Token masuk konsol dan API manajemen. Wajib kuat kalau layanannya bisa diakses dari jaringan lain. |
+| `MUSE2GATE_LANGUAGE` | Bahasa default sistem, `id` atau `en`. |
+| `API_KEYS` | Kunci klien buat API `/v1`, pisahin pakai koma, spasi, atau baris baru. |
+| `MUSE_CONNECT_HOST` / `MUSE_CONNECT_PORT` | Alamat dan port backend. Namanya masih yang lama biar kompatibel. |
+| `MUSE_CONNECT_DATA_DIR` | Folder data, database, dan sesi. Default-nya `./data`. |
 | `MUSE_BROWSER_LOGIN` | Mode login browser: `auto`, `cdp`, `embedded`, `chrome`, `edge`, `docker`, atau `off`. |
-| `PROXY_ENABLED` / `PROXY_ONLY` | Mengaktifkan proksi keluar dan memblokir permintaan eksternal tanpa proksi valid. |
-| `UPDATE_CHECK_REPO` | Repo rilis untuk pemeriksaan pembaruan, default `h4rcakedv/muse2gate`. |
+| `PROXY_ENABLED` / `PROXY_ONLY` | Nyalain proksi keluar dan blokir permintaan keluar tanpa proksi valid. |
+| `UPDATE_CHECK_REPO` | Repo rilis buat cek update, default-nya `h4rcakedv/muse2gate`. |
 
-Jangan commit `.env`, cookie, token, database sesi, atau cadangan sesi. Berkas-berkas itu setara kredensial login.
+Jangan commit `.env`, cookie, token, database sesi, atau backup sesi. File-file itu setara kredensial login.
 
-## Menggunakan API
+## Pakai API-nya
 
-Base URL kompatibel OpenAI adalah `http://127.0.0.1:8080/v1`. Base URL kompatibel Anthropic adalah `http://127.0.0.1:8080` dengan endpoint Messages di bawah `/v1`. Model yang tersedia antara lain `muse-side`, `muse-main`, dan `muse-ephemeral`.
+Base URL kompatibel OpenAI ada di `http://127.0.0.1:8080/v1`. Base URL kompatibel Anthropic di `http://127.0.0.1:8080` dengan endpoint Messages di bawah `/v1`. Model yang tersedia antara lain `muse-side`, `muse-main`, dan `muse-ephemeral`.
 
 ```bash
 curl http://127.0.0.1:8080/v1/chat/completions \
@@ -126,50 +126,50 @@ curl http://127.0.0.1:8080/v1/chat/completions \
   -d '{"model":"muse-side","messages":[{"role":"user","content":"Halo"}]}'
 ```
 
-Bahasa pesan error API mengikuti `X-Muse2Gate-Language`, lalu `Accept-Language`, lalu bahasa sistem. Kode error, tipe error, parameter, dan ID model tidak berubah karena bahasa. Panduan lengkap ada di [`docs/API.md`](docs/API.md) dan [`docs/API.en.md`](docs/API.en.md).
+Bahasa pesan error API ngikutin `X-Muse2Gate-Language`, terus `Accept-Language`, terus bahasa sistem. Kode error, tipe error, parameter, dan ID model nggak berubah gara-gara bahasa. Panduan lengkapnya ada di [`docs/API.md`](docs/API.md) dan [`docs/API.en.md`](docs/API.en.md).
 
 ## Bahasa dan tampilan
 
-- Bahasa default sistem dan konsol adalah Indonesia.
-- Tombol ikon bahasa `ID | EN` tersedia sebelum dan sesudah login. Pilihan browser disimpan di `localStorage` dengan kunci `muse2gate_language`.
-- Mengganti bahasa memuat ulang halaman agar label navigasi, pengaturan, toast, validasi, format tanggal, dan format angka konsisten. Draft chat dan perubahan pengaturan yang belum disimpan dapat hilang saat bahasa diganti.
-- Bahasa sistem untuk bot, kanal, CLI, dan permintaan tanpa header dapat diatur dengan `MUSE2GATE_LANGUAGE` atau pengaturan runtime `general.language`.
-- Identitas visual memakai palet Arsip: marun `#6E1F2A`, kertas `#FAF6EF`, olive `#687A3A`, kuningan `#B98A2F`, dan mode gelap `#1D1214`. Tipografi UI Plus Jakarta Sans dan teks teknis JetBrains Mono.
+- Bahasa default sistem dan konsol itu Indonesia.
+- Tombol bahasa `ID | EN` ada sebelum dan sesudah login. Pilihan browser disimpan di `localStorage` pakai kunci `muse2gate_language`.
+- Ganti bahasa bakal muat ulang halaman, biar label navigasi, pengaturan, toast, validasi, format tanggal, dan format angka tetap konsisten. Draft chat dan perubahan pengaturan yang belum disimpan bisa hilang pas ganti bahasa, jadi simpan dulu ya.
+- Bahasa sistem buat bot, kanal, CLI, dan permintaan tanpa header bisa diatur pakai `MUSE2GATE_LANGUAGE` atau pengaturan runtime `general.language`.
+- Tampilannya pakai palet Arsip: marun `#6E1F2A`, kertas `#FAF6EF`, olive `#687A3A`, kuningan `#B98A2F`, dan mode gelap `#1D1214`. Font UI-nya Plus Jakarta Sans, teks teknisnya JetBrains Mono.
 
-## Keamanan
+## Keamanan, jangan disepelein
 
-- Jalankan sebagai layanan pribadi self-hosted. Jangan membuka konsol ke internet tanpa `ADMIN_TOKEN` kuat dan HTTPS/WSS.
-- Cookie sesi Muse setara kredensial login. Jangan membagikan cookie, database `data/`, profil browser, atau cadangan sesi.
+- Jalanin sebagai layanan pribadi aja. Jangan buka konsol ke internet tanpa `ADMIN_TOKEN` yang kuat dan HTTPS/WSS.
+- Cookie sesi Muse itu setara kredensial login. Jangan bagi-bagi cookie, database `data/`, profil browser, atau backup sesi.
 - Batasi akses jaringan ke konsol, webhook, ACP jarak jauh, dan socket Docker updater.
-- Periksa izin bot dan kanal. Token platform chat juga merupakan rahasia.
-- Gunakan proksi keluar yang tepercaya bila diperlukan. Aktifkan `PROXY_ONLY=true` hanya setelah rute proksi diuji.
-- Putar token yang pernah ditempel di chat, log, issue, atau tempat publik.
+- Periksa izin bot dan kanal. Token platform chat juga rahasia.
+- Pakai proksi keluar yang tepercaya kalau memang perlu. Nyalain `PROXY_ONLY=true` cuma setelah rute proksinya kamu tes.
+- Token yang pernah ketempel di chat, log, issue, atau tempat publik, langsung putar aja.
 
-## Backup, restore, dan pembaruan
+## Backup, restore, dan update
 
-Cadangkan direktori data secara utuh saat layanan berhenti, terutama database SQLite dan folder sesi Muse CLI di dalamnya. Simpan cadangan terenkripsi di tempat private. Untuk restore, hentikan layanan, kembalikan direktori data ke lokasi yang sama, periksa izin berkas, lalu jalankan lagi dan verifikasi akun di konsol.
+Backup folder data secara utuh pas layanan lagi berhenti, terutama database SQLite dan folder sesi Muse CLI di dalamnya. Simpan backup-nya terenkripsi di tempat private. Buat restore, berhentiin layanan, balikin folder data ke lokasi yang sama, periksa izin file-nya, jalanin lagi, terus cek akunnya di konsol.
 
-Pembaruan dari source:
+Update dari source:
 
 ```bash
 git pull
 docker compose up -d --build
 ```
 
-Overlay `docker-compose.updater.yml` mengaktifkan pembaruan satu klik dari konsol melalui Watchtower. Overlay itu memberi kontainer updater akses socket Docker, jadi aktifkan hanya bila kamu memahami risikonya dan `UPDATE_WEBHOOK_SECRET` sudah diisi token acak kuat. Simpan cadangan data dan image/tag sebelumnya agar rollback dapat dilakukan dengan mengembalikan tag lalu menjalankan ulang Compose.
+Overlay `docker-compose.updater.yml` ngaktifin update satu klik dari konsol lewat Watchtower. Overlay itu ngasih kontainer updater akses ke socket Docker, jadi aktifin cuma kalau kamu paham risikonya dan `UPDATE_WEBHOOK_SECRET` sudah diisi token acak yang kuat. Simpan backup data dan image/tag sebelumnya, biar rollback tinggal balikin tag terus jalanin ulang Compose.
 
-## Pemecahan masalah
+## Kalau ada masalah
 
-- **Login browser gagal:** periksa mode `MUSE_BROWSER_LOGIN`, ketersediaan Chrome/Edge atau kontainer `muse-browser`, dan apakah akses jarak jauh memerlukan HTTPS.
-- **Akun terputus:** masuk ulang akun yang bersangkutan dari konsol. Jangan menghapus direktori data sebelum cadangan dibuat.
-- **API 401/403:** periksa `API_KEYS`, header `Authorization` atau `x-api-key`, dan alokasi akun untuk kunci tersebut.
-- **Proksi gagal:** uji URL proksi, periksa `NO_PROXY`, dan nonaktifkan sementara `PROXY_ONLY` hanya di lingkungan lokal untuk membedakan masalah rute dari masalah upstream.
-- **Port sudah dipakai:** ubah `MUSE_CONNECT_HOST_PORT` untuk Docker atau `--port` untuk CLI.
-- **Melihat log:** gunakan `docker compose logs -f muse-connect`. Samarkan token, cookie, dan kunci sebelum membagikan log.
+- **Login browser gagal:** cek mode `MUSE_BROWSER_LOGIN`, Chrome/Edge atau kontainer `muse-browser` ada nggak, dan akses jarak jauhnya butuh HTTPS atau nggak.
+- **Akun terputus:** login ulang akunnya dari konsol. Jangan hapus folder data sebelum backup dibuat.
+- **API 401/403:** cek `API_KEYS`, header `Authorization` atau `x-api-key`, dan alokasi akun buat kunci itu.
+- **Proksi gagal:** tes URL proksinya, cek `NO_PROXY`, dan matiin sementara `PROXY_ONLY` cuma di lingkungan lokal buat bedain masalah rute sama masalah upstream.
+- **Port sudah dipakai:** ganti `MUSE_CONNECT_HOST_PORT` buat Docker atau `--port` buat CLI.
+- **Lihat log:** pakai `docker compose logs -f muse-connect`. Samarkan token, cookie, dan kunci sebelum log-nya kamu bagi ke siapa pun.
 
-## Pengembangan
+## Buat yang mau ngoprek
 
-Struktur utama:
+Struktur utamanya:
 
 ```text
 src/muse_connect/   backend Python, kanal, API, ACP, i18n
@@ -178,7 +178,7 @@ tests/              tes backend
 docs/               panduan API dan catatan desain
 ```
 
-Package internal Python masih bernama `muse_connect` dan path data lama dipertahankan agar sesi serta database yang sudah ada tetap terbaca. Nama tampilan, CLI utama, dan repo memakai muse2gate.
+Package internal Python-nya masih bernama `muse_connect` dan path data lama dipertahankan, biar sesi dan database yang sudah ada tetap kebaca. Nama tampilan, CLI utama, dan repo-nya pakai muse2gate.
 
 ```bash
 uv run --locked pytest
@@ -186,7 +186,7 @@ uv run --locked ruff check src tests
 (cd web && npm test && npm run typecheck && npm run build)
 ```
 
-Kontribusi terjemahan harus menjaga paritas kunci dan placeholder Bahasa Indonesia dan Inggris. Jangan menerjemahkan ID model, nama perintah protokol, nama izin platform, atau identifier teknis. Alias perintah lama boleh dipertahankan hanya untuk kompatibilitas masukan.
+Kalau mau bantu terjemahan, jaga paritas kunci dan placeholder Bahasa Indonesia dan Inggrisnya ya. Jangan terjemahin ID model, nama perintah protokol, nama izin platform, atau identifier teknis. Alias perintah lama boleh dipertahankan cuma buat kompatibilitas masukan.
 
 ---
 
