@@ -24,6 +24,14 @@ muse2gate jalan sebagai satu layanan lokal yang ngubungin akun Muse yang sudah l
 
 <p align="center"><img src="assets/readme/alur.svg" alt="Alur muse2gate: akun Muse ke muse2gate, lalu ke WhatsApp, Telegram, web, API, dan ACP" width="860" /></p>
 
+Intinya muse2gate itu jembatan biar Muse bisa diakses dari luar aplikasi Muse. Yang jawab tetap Muse dari akun kamu sendiri, muse2gate cuma meneruskan pesannya:
+
+- **WhatsApp** lewat nomor bisnis resmi WhatsApp Cloud API, pesannya masuk lewat webhook. Kalau mau masuk grup atau pakai nomor sendiri, pakai bot WhatsApp kamu sendiri, bot itu yang memanggil API muse2gate. muse2gate sendiri tidak login ke nomor WA pribadi kamu.
+- **Telegram** lewat bot Telegram kamu sendiri. Orang chat botnya, yang jawab Muse.
+- **Discord, Slack, LINE, Feishu/Lark, DingTalk, WeCom, Matrix, dan QQ** sama polanya, lewat bot resmi masing-masing platform.
+- **Web** ada konsol dan chat web sendiri.
+- **API** buat aplikasi lain yang mau memanggil Muse seperti memanggil API OpenAI atau Anthropic, contohnya bot buatan sendiri atau aplikasi yang sudah mendukung API OpenAI.
+
 ## Tampilannya kayak apa?
 
 Konsolnya palet Arsip, marun dan kertas, ada mode gelapnya juga. Ini tampilan mode mock ya, bukan akun asli.

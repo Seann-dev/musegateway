@@ -24,6 +24,14 @@ muse2gate runs a local service that connects a logged-in Muse account to several
 
 <p align="center"><img src="assets/readme/flow.en.svg" alt="muse2gate flow: Muse account to muse2gate, then to WhatsApp, Telegram, web, API, and ACP" width="860" /></p>
 
+In short, muse2gate is a bridge that makes Muse reachable from outside the Muse app. Muse from your own account still writes every reply; muse2gate only passes the messages along:
+
+- **WhatsApp** through an official WhatsApp Cloud API business number, with messages arriving by webhook. To join groups or use your own number, run your own WhatsApp bot and let that bot call the muse2gate API. muse2gate itself never logs in to your personal WhatsApp number.
+- **Telegram** through your own Telegram bot. People chat with the bot, Muse replies.
+- **Discord, Slack, LINE, Feishu/Lark, DingTalk, WeCom, Matrix, and QQ** follow the same pattern, through each platform's official bot.
+- **Web** with its own console and web chat.
+- **API** for other apps that want to call Muse the way they call the OpenAI or Anthropic APIs, such as your own bot or an app that already speaks the OpenAI API.
+
 ## What it looks like
 
 The console uses the Arsip palette, maroon and warm paper, with a dark mode too. These are mock-mode screenshots, not a real account.
