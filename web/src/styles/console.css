@@ -1874,3 +1874,37 @@ button, input, textarea, select, .select-trigger { border-radius: var(--radius-n
   .breadcrumb-page { display: none; }
   .topbar { padding-inline: 12px; }
 }
+
+/* Mobile topbar audit fix: title and language switcher must never collide.
+   Reason: at 320-430px the brand, stream dot, language, theme and account
+   controls together exceed the bar; the brand now shrinks with ellipsis,
+   the stream dot hides (status lives in the gateway card), the appearance
+   popover hides (dark toggle stays), and every remaining target is 44px. */
+@media (max-width: 650px) {
+  .topbar { flex-basis: 58px; padding-inline: 10px; gap: 6px; }
+  .topbar-start { flex: 1 1 auto; min-width: 0; }
+  .topbar-brand { min-width: 0; gap: 7px; }
+  .topbar-brand .brand-mark { flex: none; width: 26px; height: 26px; }
+  .topbar-brand .wordmark-text {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .topbar-end { gap: 2px; }
+  .topbar-end .stream-indicator { display: none; }
+  .language-switcher { padding: 2px; }
+  .language-switcher > svg { display: none; }
+  .language-switcher button { min-width: 38px; min-height: 44px; padding: 2px 6px; }
+  .topbar .theme-switcher button { min-width: 40px; min-height: 44px; }
+  .topbar .theme-switcher > :last-child { display: none; }
+  .topbar-end .account-trigger { min-height: 44px; }
+  .gate-brand-top { min-width: 0; }
+  .gate-brand-top .wordmark { min-width: 0; }
+  .gate-brand-top .wordmark-text {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}
+@media (max-width: 480px) {
+  /* Decorative signal map squeezes gateway data on phones; data wins. */
+  .gateway-main { grid-template-columns: minmax(0, 1fr); }
+  .gateway-map { display: none; }
+  .gateway-data dd.technical { overflow-wrap: anywhere; }
+}
