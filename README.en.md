@@ -55,6 +55,7 @@ muse2gate is not an official Muse API, is not a multi-tenant public service, and
 - An ACP v1 bridge for supported IDEs, including local and remote Docker connections.
 - Media, audio transcription, and text-to-speech from several providers.
 - Approvals, activity, proactive push, information lookup, and redacted log exports.
+- muse-auto-approve style automatic approval, straight from the server with no muse.ai tab open: YOLO mode approves every card, or trusted rules per site, action, and chat under Settings > Muse (empty = off). Checkout and purchase cards are never auto-approved.
 - Outbound proxy per service and mode `PROXY_ONLY` to block external requests without a valid proxy.
 - Online updates from the console when the updater overlay is enabled, with a backup created before the update.
 

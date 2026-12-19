@@ -20,6 +20,7 @@ from fastapi import HTTPException, Request
 
 from muse_connect.compat.engine import CompatEngine
 from muse_connect.compat.schema import CompatError
+from muse_connect.core.auto_approve import auto_approve_enabled
 from muse_connect.core.router import MessageRouter
 from muse_connect.i18n import t
 from muse_connect.models import ActivityEvent, GatewayStatus, InboundMessage, ReactionEvent, utc_now
@@ -134,7 +135,7 @@ class AccountManager:
     def _watch(self, key: str, workspace: _Workspace) -> bool:
         return bool(
             workspace.streams
-            or workspace.context.settings.muse_yolo_mode
+            or auto_approve_enabled(workspace.context.settings)
             or key in self.routing.current.targets()
         )
 
@@ -582,7 +583,7 @@ class AccountManager:
             is_push_enabled=lambda: (
                 push.config.enabled or key not in self.routing.current.targets()
             ),
-            is_yolo_enabled=lambda: settings.muse_yolo_mode,
+            is_yolo_enabled=lambda: auto_approve_enabled(settings),
         )
         router.approval_monitor = watcher.approvals
         router.wake_watcher = watcher.wake

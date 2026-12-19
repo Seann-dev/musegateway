@@ -240,6 +240,9 @@ export interface SettingsView {
   muse: {
     interject_enabled: boolean;
     yolo_mode: boolean;
+    auto_approve_trusted_sites: string;
+    auto_approve_trusted_actions: string;
+    auto_approve_trusted_chats: string;
     watch_interval_sec: number;
     reply_timeout_sec: number;
     reply_quiet_sec: number;

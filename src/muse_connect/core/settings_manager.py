@@ -145,6 +145,9 @@ _SECTION_FIELDS = {
         "media_quiet_sec",
         "interject_enabled",
         "yolo_mode",
+        "auto_approve_trusted_sites",
+        "auto_approve_trusted_actions",
+        "auto_approve_trusted_chats",
     ),
     "acp": _prefixed(
         "acp",

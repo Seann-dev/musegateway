@@ -27,6 +27,7 @@ from fastapi import FastAPI
 from muse_connect import __version__
 from muse_connect.channels.base import ChannelAdapter, ChannelRegistry
 from muse_connect.config import Settings
+from muse_connect.core.auto_approve import auto_approve_enabled
 from muse_connect.core.diagnostics import failure_fields
 from muse_connect.core.push import PushConfigManager
 from muse_connect.core.router import MessageRouter
@@ -373,7 +374,7 @@ def build_runtime(settings: Settings) -> FastAPI:
         followup_cursors=getattr(muse, "followup_cursors", None),
         on_followup=router.deliver_followup,
         is_push_enabled=lambda: push_manager.config.enabled,
-        is_yolo_enabled=lambda: settings.muse_yolo_mode,
+        is_yolo_enabled=lambda: auto_approve_enabled(settings),
     )
     router.wake_watcher = getattr(watcher, "wake", None)
     router.approval_monitor = getattr(watcher, "approvals", None)

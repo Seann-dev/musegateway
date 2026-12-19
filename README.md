@@ -55,6 +55,7 @@ Yang perlu diingat, ini bukan API resmi Muse, bukan layanan publik buat banyak o
 - Jembatan ACP v1 buat IDE yang mendukung, termasuk koneksi lokal dan Docker jarak jauh.
 - Media, transkripsi suara, dan text-to-speech dari beberapa penyedia.
 - Persetujuan, aktivitas, push proaktif, pencarian info, dan ekspor log yang sudah disamarkan.
+- Persetujuan otomatis ala muse-auto-approve, langsung dari server tanpa tab muse.ai terbuka: mode YOLO menyetujui semua kartu, atau aturan tepercaya per situs, aksi, dan chat di Pengaturan > Muse (kosong = mati). Kartu checkout dan pembelian tidak pernah disetujui otomatis.
 - Proksi keluar per layanan, plus mode `PROXY_ONLY` buat ngeblokir permintaan keluar yang nggak lewat proksi valid.
 - Update online dari konsol kalau overlay updater kamu aktifkan, lengkap sama backup sebelum ganti versi.
 

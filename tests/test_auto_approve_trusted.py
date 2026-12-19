@@ -1,0 +1,115 @@
+"""Trusted-rule auto-approval: only what the owner trusts, never purchases."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from muse_connect.channels.base import ChannelRegistry
+from muse_connect.config import Settings
+from muse_connect.core.auto_approve import is_purchase, trusted_reason
+from muse_connect.core.router import MessageRouter
+from muse_connect.models import ApprovalChoice, ApprovalRequest, ChannelType
+from muse_connect.muse.mock import MockMuseGateway
+from muse_connect.store import StateStore
+from tests.test_yolo_mode import _FakeAdapter, _settings
+
+
+def _approval(**overrides) -> ApprovalRequest:
+    base = {
+        "approval_id": "ap-1",
+        "title": "Allow access to github.com?",
+        "description": "Muse wants to open https://github.com/h4rcakedv/muse2gate",
+        "category": "website",
+        "choices": [
+            ApprovalChoice(id="allow_once", label="Allow once", style="primary"),
+            ApprovalChoice(id="deny", label="Deny", style="danger"),
+        ],
+    }
+    return ApprovalRequest(**(base | overrides))
+
+
+def test_trusted_site_action_and_chat_matching():
+    approval = _approval(session_id="side-1")
+    assert trusted_reason(approval, sites="github.com") == "site"
+    assert trusted_reason(approval, sites="threads.com") is None
+    assert trusted_reason(approval, actions="website") == "action"
+    assert trusted_reason(approval, chats="side-1") == "chat"
+    assert trusted_reason(approval, chats="other") is None
+    assert trusted_reason(approval) is None
+
+
+def test_purchase_detection_from_fields_and_text():
+    assert is_purchase(_approval(raw={"checkout": {"total": 10}}))
+    assert is_purchase(_approval(title="Complete purchase", description=""))
+    assert is_purchase(_approval(title="Konfirmasi pembayaran", description=""))
+    assert not is_purchase(_approval())
+
+
+async def _router(tmp_path: Path, **overrides):
+    settings = _settings(tmp_path, **overrides)
+    store = StateStore(tmp_path / "state.db")
+    await store.initialize()
+    muse = MockMuseGateway(settings)
+    await muse.connect()
+    channels = ChannelRegistry()
+    dingtalk = _FakeAdapter(ChannelType.DINGTALK)
+    channels.register(dingtalk)
+    return settings, store, muse, dingtalk, MessageRouter(settings, muse, store, channels)
+
+
+async def test_trusted_site_auto_approves_and_logs_reason(tmp_path: Path):
+    _, store, muse, dingtalk, router = await _router(
+        tmp_path, MUSE_AUTO_APPROVE_TRUSTED_SITES="github.com"
+    )
+    try:
+        approval = muse.enqueue_approval(
+            "Allow access to github.com?", "Open https://github.com/x"
+        )
+        await router.handle_approval_event(approval)
+        assert await muse.list_pending_approvals() == []
+        assert dingtalk.approvals == []
+        activities = await store.list_activities(10)
+        assert any(
+            event.metadata.get("auto_approve_reason") == "trusted_site"
+            for event in activities
+        )
+    finally:
+        await muse.close()
+        await store.close()
+
+
+async def test_untrusted_card_still_notifies_admin(tmp_path: Path):
+    _, store, muse, dingtalk, router = await _router(
+        tmp_path, MUSE_AUTO_APPROVE_TRUSTED_SITES="threads.com"
+    )
+    try:
+        approval = muse.enqueue_approval(
+            "Allow access to github.com?", "Open https://github.com/x"
+        )
+        await router.handle_approval_event(approval)
+        assert len(await muse.list_pending_approvals()) == 1
+        assert len(dingtalk.approvals) == 1
+    finally:
+        await muse.close()
+        await store.close()
+
+
+async def test_yolo_never_auto_approves_purchase(tmp_path: Path):
+    _, store, muse, dingtalk, router = await _router(tmp_path, MUSE_YOLO_MODE=True)
+    try:
+        approval = muse.enqueue_approval(
+            "Complete purchase", "Checkout total Rp50.000"
+        )
+        await router.handle_approval_event(approval)
+        assert len(await muse.list_pending_approvals()) == 1
+        assert len(dingtalk.approvals) == 1
+    finally:
+        await muse.close()
+        await store.close()
+
+
+def test_trusted_rules_default_off(tmp_path: Path):
+    settings: Settings = _settings(tmp_path)
+    assert settings.muse_auto_approve_trusted_sites == ""
+    assert settings.muse_auto_approve_trusted_actions == ""
+    assert settings.muse_auto_approve_trusted_chats == ""

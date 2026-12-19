@@ -16,6 +16,7 @@ from weakref import WeakValueDictionary
 from muse_connect import __version__
 from muse_connect.channels.base import ChannelAdapter, ChannelRegistry
 from muse_connect.config import Settings
+from muse_connect.core.auto_approve import is_purchase, trusted_reason
 from muse_connect.core.diagnostics import failure_fields
 from muse_connect.core.formatter import (
     format_for_channel,
@@ -2358,7 +2359,7 @@ class MessageRouter:
                 return allowed[kind]
         return "yes" if not approval.choices else None
 
-    async def _auto_approve(self, approval: ApprovalRequest) -> None:
+    async def _auto_approve(self, approval: ApprovalRequest, reason: str = "yolo") -> None:
         aid = approval.approval_id
         failures, due = self._yolo_retries.get(aid, (0, 0))
         if aid in self._deciding_approvals or monotonic() < due:
@@ -2388,6 +2389,7 @@ class MessageRouter:
         meta = {
             "approval_id": aid,
             "yolo": True,
+            "auto_approve_reason": reason,
             "status": status,
             "duration_ms": round((monotonic() - started) * 1000),
         }
@@ -2435,9 +2437,20 @@ class MessageRouter:
             if self.approval_monitor:
                 self.approval_monitor.resolved(approval.approval_id)
             return
-        if self.settings.muse_yolo_mode:
-            await self._auto_approve(approval)
-            return
+        # Checkout/purchase cards always wait for the owner, even in YOLO.
+        if not is_purchase(approval):
+            if self.settings.muse_yolo_mode:
+                await self._auto_approve(approval, "yolo")
+                return
+            reason = trusted_reason(
+                approval,
+                sites=self.settings.muse_auto_approve_trusted_sites,
+                actions=self.settings.muse_auto_approve_trusted_actions,
+                chats=self.settings.muse_auto_approve_trusted_chats,
+            )
+            if reason:
+                await self._auto_approve(approval, f"trusted_{reason}")
+                return
 
         self._yolo_retries.pop(approval.approval_id, None)
 

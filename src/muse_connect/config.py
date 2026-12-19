@@ -117,6 +117,17 @@ class Settings(BaseSettings):
     muse_media_quiet_sec: float = Field(default=15.0, alias="MUSE_MEDIA_QUIET_SEC")
     muse_interject_enabled: bool = Field(default=True, alias="MUSE_INTERJECT_ENABLED")
     muse_yolo_mode: bool = Field(default=False, alias="MUSE_YOLO_MODE")
+    # Trusted-rule auto-approval (comma separated); empty = off. Checkout and
+    # purchase cards are never auto-approved, even in YOLO mode.
+    muse_auto_approve_trusted_sites: str = Field(
+        default="", alias="MUSE_AUTO_APPROVE_TRUSTED_SITES"
+    )
+    muse_auto_approve_trusted_actions: str = Field(
+        default="", alias="MUSE_AUTO_APPROVE_TRUSTED_ACTIONS"
+    )
+    muse_auto_approve_trusted_chats: str = Field(
+        default="", alias="MUSE_AUTO_APPROVE_TRUSTED_CHATS"
+    )
 
     # Proactive push
     proactive_push_enabled: bool = Field(default=True, alias="PROACTIVE_PUSH_ENABLED")

@@ -233,6 +233,9 @@ def test_settings_view_matches_the_api_contract(settings: Settings) -> None:
             "media_quiet_sec": 15.0,
             "interject_enabled": True,
             "yolo_mode": False,
+            "auto_approve_trusted_sites": "",
+            "auto_approve_trusted_actions": "",
+            "auto_approve_trusted_chats": "",
         },
         "acp": {
             "enabled": True,
