@@ -4,6 +4,7 @@
 
 ### Ditambahkan
 - Persetujuan otomatis aturan tepercaya: kartu persetujuan Muse bisa disetujui dari server berdasarkan situs, aksi, atau chat yang diisi pemilik di konsol Pengaturan. Bawaan kosong jadi mati, dan checkout serta pembelian tidak pernah disetujui otomatis.
+- Deteksi checkout persetujuan otomatis hanya membaca field dan ringkasan kartu, bukan isi file yang ikut di pratinjau kartu.
 
 ### Diubah
 - Fork MuseConnect diberi nama muse2gate dengan identitas visual Arsip dan susunan konsol baru.
@@ -14,6 +15,7 @@
 
 ### Added
 - Trusted-rule automatic approval: Muse approval cards can be approved from the server based on the sites, actions, or chats the owner lists in console Settings. It is empty and off by default, and checkout and purchases are never approved automatically.
+- Automatic-approval checkout detection reads only the card fields and summary, not file contents included in the card preview.
 
 ### Changed
 - The MuseConnect fork is renamed muse2gate with the Arsip visual identity and a new console layout.
