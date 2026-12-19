@@ -1,18 +1,20 @@
 # Changelog
 
-## [Belum dirilis] - muse2gate
+## [0.12.0] - 2026-12-19 - muse2gate
 
 ### Diubah
 - Fork MuseConnect diberi nama muse2gate dengan identitas visual Arsip dan susunan konsol baru.
 - Bahasa default sistem dan konsol menjadi Bahasa Indonesia, dengan pilihan Bahasa Inggris melalui tombol `ID | EN`.
 - README utama berbahasa Indonesia dan versi Inggris tersedia di `README.en.md`.
 - Repo pembaruan dan image default diarahkan ke `h4rcakedv/muse2gate`, dengan kompatibilitas nama arsip web lama.
+- Logo huruf M gradasi marun, kuningan, dan olive dipakai di konsol, favicon, dan README.
 
 ### Changed
 - The MuseConnect fork is renamed muse2gate with the Arsip visual identity and a new console layout.
 - Indonesian is the default system and console language, with English available through the `ID | EN` button.
 - The main README is in Indonesian and the English version is available in `README.en.md`.
 - Update repository and image defaults point to `h4rcakedv/muse2gate`, with compatibility for the legacy web archive name.
+- The maroon, brass, and olive gradient M logo is used in the console, favicon, and README.
 
 ---
 
